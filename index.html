@@ -224,6 +224,8 @@ nav.nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; ali
 .curso-sub + .curso-sub { margin-top:1.1rem; border-top:1.5px dashed rgba(0,0,0,.25); }
 .curso-sub-titulo { display:inline-block; font-family:'Space Mono',monospace; font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; background:#fff; border:1.5px solid var(--black); border-radius:99px; padding:3px 12px; margin:0 0 2px; }
 .curso-sub .curso-detalle-desc:first-of-type { margin-top:.7rem; }
+.curso-detalle-desc a.ig, .modal-profe a { color:inherit; font-weight:700; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.modal-profe { font-size:14px; line-height:1.7; margin:0 0 1rem; }
 .curso-detalle-desc { font-size:14px; color:#555; line-height:1.7; margin:1rem 0; }
 .curso-detalle-lista { list-style:none; display:flex; flex-direction:column; gap:6px; margin-bottom:1rem; }
 .curso-detalle-lista li { font-size:13px; color:#555; padding-left:16px; position:relative; }
@@ -434,6 +436,10 @@ a.hz-card:hover { transform:translateY(-2px); }
 .modal-img { display:block; width:calc(100% + 96px); margin:-48px -48px 24px; max-height:260px; object-fit:cover; border-radius:5px 5px 0 0; border-bottom:3px solid var(--negro); }
 .modal-close { position:absolute; top:16px; right:20px; font-size:24px; cursor:pointer; background:none; border:none; color:#999; transition:color .2s; }
 .modal-close:hover { color:var(--negro); }
+.modal-img.cartel { max-height:58vh; object-fit:contain; background:#fbc8c5; }
+.modal-img[hidden] { display:none; }
+.modal .modal-close { top:6px; right:6px; width:32px; height:32px; line-height:32px; background:rgba(255,255,255,.9); color:#444; }
+#modalDesc { white-space:pre-line; }
 .modal-title { font-family:'Space Grotesk',sans-serif; font-size:28px; font-weight:700; margin-bottom:8px; }
 .modal-sub { font-family:'Space Mono',monospace; font-size:12px; color:#999; text-transform:uppercase; letter-spacing:1px; margin-bottom:16px; }
 .modal-desc { font-size:15px; color:#555; line-height:1.7; margin-bottom:24px; }
@@ -730,7 +736,7 @@ a.hz-card:hover { transform:translateY(-2px); }
         </div>
       </div>
       <div class="curso-detalle" id="detail-costura">
-        <p class="curso-detalle-desc">Aprende a coser desde cero, a tu ritmo y acompañada por Mari Jose, la profesora del club. Aquí se viene a disfrutar: desde lo más básico hasta proyectos que elegiremos entre todas. Hay grupos para adultos y para niños y niñas, con proyectos adaptados a cada edad.</p>
+        <p class="curso-detalle-desc">Aprende a coser desde cero, a tu ritmo y acompañada por Mari Jose (<a class="ig" href="https://www.instagram.com/siporfieltro/" target="_blank" rel="noopener">@siporfieltro</a>), la profesora del club. Aquí se viene a disfrutar: desde lo más básico hasta proyectos que elegiremos entre todas. Hay grupos para adultos y para niños y niñas, con proyectos adaptados a cada edad.</p>
         <ul class="curso-detalle-lista">
           <li>1 día a la semana, mismo día y hora (1 h 30)</li>
           <li>Grupo reducido: máximo 6 personas</li>
@@ -741,6 +747,7 @@ a.hz-card:hover { transform:translateY(-2px); }
           <li>De enero a junio, con pago mes a mes</li>
         </ul>
         <p class="curso-detalle-desc"><b>Niños y niñas:</b> si aún no tenéis máquina, en la primera clase del mes podéis usar una nuestra (según disponibilidad).</p>
+        <p class="curso-detalle-desc curso-bono"><b>Adultos sin horario fijo:</b> si tu trabajo no te permite venir siempre el mismo día, tenemos la opción de bonos de sesiones (según plazas disponibles) para que puedas compaginar tu afición con tu día a día. Pide información por <a class="ig" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20bonos%20del%20club%20de%20costura%20%28adultos%29" target="_blank" rel="noopener">WhatsApp</a> o por correo en <a class="ig" href="mailto:hola@espaciofoco.es?subject=Bonos%20del%20club%20de%20costura">hola@espaciofoco.es</a>.</p>
         <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Muy pronto abriremos las inscripciones.</p>
       </div>
     </div>
@@ -772,6 +779,7 @@ a.hz-card:hover { transform:translateY(-2px); }
           <li><b>Adultos:</b> grupo reducido, máximo 10 personas. Un momento para ti: para crear, desconectar y compartir tiempo con otras personas.</li>
           <li><b>Niños y niñas:</b> grupo reducido, máximo 8. Acompañados por Andrea, maestra de educación primaria y pedagogía terapéutica.</li>
         </ul>
+        <p class="curso-detalle-desc curso-bono"><b>Adultos sin horario fijo:</b> si tu trabajo no te permite venir siempre el mismo día, tenemos la opción de bonos de sesiones (según plazas disponibles) para que puedas compaginar tu afición con tu día a día. Pide información por <a class="ig" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20bonos%20del%20club%20de%20creativo%20%28adultos%29" target="_blank" rel="noopener">WhatsApp</a> o por correo en <a class="ig" href="mailto:hola@espaciofoco.es?subject=Bonos%20del%20club%20de%20creativo">hola@espaciofoco.es</a>.</p>
         <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Muy pronto abriremos las inscripciones.</p>
       </div>
     </div>
@@ -792,7 +800,7 @@ a.hz-card:hover { transform:translateY(-2px); }
         </div>
       </div>
       <div class="curso-detalle" id="detail-ganchillo">
-        <p class="curso-detalle-desc">Aprende ganchillo desde cero o sigue avanzando con tus proyectos, con Eva, la profesora del club. Un rato tranquilo cada semana para tejer, charlar y desconectar. Hay grupos para adultos (iniciación y avanzado) y para niños y niñas.</p>
+        <p class="curso-detalle-desc">Aprende ganchillo desde cero o sigue avanzando con tus proyectos, con Eva (<a class="ig" href="https://www.instagram.com/evam_crochet/" target="_blank" rel="noopener">@evam_crochet</a>), la profesora del club. Un rato tranquilo cada semana para tejer, charlar y desconectar. Hay grupos para adultos (iniciación y avanzado) y para niños y niñas.</p>
         <ul class="curso-detalle-lista">
           <li>1 día a la semana, mismo día y hora</li>
           <li>Grupo reducido: máximo 8 personas</li>
@@ -803,6 +811,7 @@ a.hz-card:hover { transform:translateY(-2px); }
           <li><b>Adultos:</b> sesiones de 2 h, en dos grupos: iniciación (sin experiencia previa) y avanzado. Materiales aparte.</li>
           <li><b>Niños y niñas:</b> sesiones de 1 h 30, un grupo, sin experiencia previa.</li>
         </ul>
+        <p class="curso-detalle-desc curso-bono"><b>Adultos sin horario fijo:</b> si tu trabajo no te permite venir siempre el mismo día, tenemos la opción de bonos de sesiones (según plazas disponibles) para que puedas compaginar tu afición con tu día a día. Pide información por <a class="ig" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20bonos%20del%20club%20de%20ganchillo%20%28adultos%29" target="_blank" rel="noopener">WhatsApp</a> o por correo en <a class="ig" href="mailto:hola@espaciofoco.es?subject=Bonos%20del%20club%20de%20ganchillo">hola@espaciofoco.es</a>.</p>
         <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Muy pronto abriremos las inscripciones.</p>
       </div>
     </div>
@@ -822,7 +831,7 @@ a.hz-card:hover { transform:translateY(-2px); }
         </div>
       </div>
       <div class="curso-detalle" id="detail-lectura">
-        <p class="curso-detalle-desc">Un espacio para leer, compartir y conversar sobre libros con calma y en buena compañía. Dirigido por Raquel Villar, escritora y presidenta de la asociación de escritores. Hay dos grupos: uno para adultos y otro para jóvenes a partir de 12 años.</p>
+        <p class="curso-detalle-desc">Un espacio para leer, compartir y conversar sobre libros con calma y en buena compañía. Dirigido por Raquel Villar (<a class="ig" href="https://www.instagram.com/raquel_villarp/" target="_blank" rel="noopener">@raquel_villarp</a>), escritora y presidenta de la asociación de escritores. Hay dos grupos: uno para adultos y otro para jóvenes a partir de 12 años.</p>
         <ul class="curso-detalle-lista">
           <li>Quincenal: 1 hora cada 15 días, mismo día y hora</li>
           <li>Se abre grupo a partir de 6 personas</li>
@@ -1127,6 +1136,7 @@ a.hz-card:hover { transform:translateY(-2px); }
     <h3 class="modal-title" id="modalTitle"></h3>
     <div class="modal-sub" id="modalSub"></div>
     <p class="modal-desc" id="modalDesc"></p>
+    <p class="modal-profe" id="modalProfe" hidden>Lo imparte <span id="modalProfeNombre"></span> · <a id="modalProfeIg" target="_blank" rel="noopener"></a></p>
     <div class="modal-price" id="modalPrice"></div>
     <a href="#" class="modal-btn" id="modalBtn">Reservar plaza →</a>
     <p class="aviso-cancel">La plaza se reserva pagando, en el local o por transferencia. Cancelación con 48 h: devolución o cambio de fecha. <a href="/aviso-legal.html#cancelaciones" target="_blank">Ver condiciones</a></p>
@@ -1246,10 +1256,10 @@ const events = {
   // '2026-12-12': { name: 'Nombre del taller', short: 'Nombre corto', sub: 'Taller · 2 h', desc: 'Descripción del taller.', price: '25€', url: '' },
   '2026-12-10': { tipo: 'carta', name: 'A la carta', short: 'A la carta', sub: 'Jueves 10 de diciembre · 17:00–20:30', desc: 'Elige tu manualidad (pintar tote bag, bordar estuche, pantalla de lámpara o bandeja de decoupage) y reserva tu hueco de 1 h 30 min. Material, instrucciones paso a paso y ayuda incluidos; te llevas tu creación terminada. Niños y niñas, siempre con una persona adulta y haciendo actividad los dos.', price: '18 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20reservar%20un%20hueco%20en%20%22A%20la%20carta%22%20el%20jueves%2010%20de%20diciembre' },
   '2026-12-17': { tipo: 'carta', name: 'A la carta', short: 'A la carta', sub: 'Jueves 17 de diciembre · 17:00–20:30', desc: 'Elige tu manualidad (pintar tote bag, bordar estuche, pantalla de lámpara o bandeja de decoupage) y reserva tu hueco de 1 h 30 min. Material, instrucciones paso a paso y ayuda incluidos; te llevas tu creación terminada. Niños y niñas, siempre con una persona adulta y haciendo actividad los dos.', price: '18 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20reservar%20un%20hueco%20en%20%22A%20la%20carta%22%20el%20jueves%2017%20de%20diciembre' },
-  '2026-12-11': { name: 'Taller navideño de ganchillo: tu propia bola de Navidad', short: 'Ganchillo navideño', sub: 'Viernes 11 de diciembre · 18:00–20:00', desc: 'Teje con ganchillo tu propia bola navideña y, si te da tiempo a terminarla, elige otro adorno más sencillo para tejerlo también. Llévate a casa lo que hayas tejido para decorar el árbol. Material incluido: ovillos y agujas de ganchillo. Máximo 8 plazas. Escríbenos para reservar la tuya.', price: '30 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20navide%C3%B1o%20de%20ganchillo%20%28vie%2011%20de%20diciembre%29' },
-  '2026-12-12': { name: 'Taller navideño de costura: bota de Navidad', short: 'Costura navideña', sub: 'Sábado 12 de diciembre · 10:00–13:00', desc: 'Un taller de costura con aire navideño: cose tu propia bota de Navidad y llévatela a casa. Incluye telas, guata, alfileres, hilo blanco y plancha. Tienes que traer tu máquina de coser (con su cable, pedal y canillas) y tijeras. Máximo 8 plazas. Escríbenos para reservar la tuya.', price: '40 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20navide%C3%B1o%20de%20costura%20%28s%C3%A1b%2012%20de%20diciembre%29' },
-  '2026-12-18': { name: 'Taller de Psicología y Creatividad', short: 'Psicología y creatividad', sub: 'Viernes 18 de diciembre · 18:00–20:00', desc: 'Para personas adultas, con Nazaret Fernández, psicóloga. Una charla sobre las emociones y la regulación emocional, con espacio para conversar y preguntar, y después un pequeño taller para explorar cómo nos sentimos y cómo expresarlo. Escríbenos para reservar tu plaza.', price: '35 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20de%20Psicolog%C3%ADa%20y%20Creatividad%20%28vie%2018%20de%20diciembre%29' },
-  '2026-12-19': { name: 'Taller de velas navideñas con LUMO studio', short: 'Velas con LUMO', sub: 'Sábado 19 de diciembre · 11:00–13:00', desc: 'Crea tu vela navideña y tus waxmelts (cera aromática) de la mano de LUMO studio (@lumostudio.ss) y llévatelos a casa. Escríbenos para reservar tu plaza.', price: '30 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20de%20velas%20con%20LUMO%20studio%20%28s%C3%A1b%2019%20de%20diciembre%29' },
+  '2026-12-11': { name: 'Taller navideño de ganchillo: tu propia bola de Navidad', short: 'Ganchillo navideño', profe: { nombre: 'Eva', ig: 'evam_crochet' }, sub: 'Viernes 11 de diciembre · 18:00–20:00', desc: 'Ven a tejer tu propia bola de Navidad. Apúntate tengas el nivel que tengas: habrá una bola clásica y una bolita más sencilla. Y si terminas, podrás seguir con otros adornos navideños. Todos los materiales incluidos. Máximo 8 plazas. Escríbenos para reservar la tuya.', img: '/images/cartel-ganchillo-11dic.webp', cartel: true, imgAlt: 'Cartel del taller de ganchillo: adornos navideños con @evam_crochet, viernes 11 de diciembre de 18:00 a 20:00', price: '30 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20navide%C3%B1o%20de%20ganchillo%20%28vie%2011%20de%20diciembre%29' },
+  '2026-12-12': { name: 'Taller de costura: calcetín navideño', short: 'Costura navideña', img: '/images/cartel-costura-12dic.webp', cartel: true, imgAlt: 'Cartel del taller de costura: calcetín navideño con @siporfieltro, sábado 12 de diciembre de 10:00 a 13:00', profe: { nombre: 'Mari Jose', ig: 'siporfieltro' }, sub: 'Sábado 12 de diciembre · 10:00–13:00', desc: 'Un taller de costura con aire navideño: cose tu propio calcetín navideño y llévatelo a casa. Materiales incluidos: solo tienes que traer tu máquina de coser y tijeras. Máximo 8 plazas. Escríbenos para reservar la tuya.', price: '40 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20navide%C3%B1o%20de%20costura%20%28s%C3%A1b%2012%20de%20diciembre%29' },
+  '2026-12-18': { name: 'Taller de Psicología y Creatividad', short: 'Psicología y creatividad', img: '/images/cartel-psicologia-18dic.webp', cartel: true, fondo: '#ffffff', imgAlt: 'Cartel del taller de Psicología y Creatividad con Nazaret Fernández, psicóloga, viernes 18 de diciembre de 18:00 a 20:00', sub: 'Viernes 18 de diciembre · 18:00–20:00', desc: 'Para personas adultas, con Nazaret Fernández, psicóloga.\n\nEmpezamos con una charla psicoeducativa y participativa sobre las creencias que tenemos acerca de las emociones y lo que hay de realidad en ellas, con estrategias para la regulación emocional. Podrás preguntar, opinar y hablar desde tu propia experiencia.\n\nDespués habrá un ratito de creatividad para plasmar cómo sentimos y vemos nuestras emociones: cuáles tenemos más presentes y qué hacemos cuando aparecen. No hace falta saber pintar. Es una forma de probar si esta técnica artística te funciona, con un ejercicio creativo muy ligado a la psicología y muy beneficioso.\n\nHaremos una pequeña puesta en común sobre cosas que seguro que nos pasan a todos y hablaremos del porqué de nuestros dibujos. Comparte quien le apetezca: cada persona tiene sus ritmos.\n\nMateriales incluidos. Máximo 12 plazas. Escríbenos para reservar tu plaza.', price: '35 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20de%20Psicolog%C3%ADa%20y%20Creatividad%20%28vie%2018%20de%20diciembre%29' },
+  '2026-12-19': { name: 'Taller de velas navideñas con LUMO studio', short: 'Velas con LUMO', img: '/images/cartel-velas-19dic.webp', cartel: true, fondo: '#f3aecd', imgAlt: 'Cartel del taller de vela aromática navideña con LUMO, 19 de diciembre de 11:00 a 13:00, C/ Huesca 30, Logroño', profe: { nombre: 'LUMO studio', ig: 'lumostudio.ss' }, sub: 'Sábado 19 de diciembre · 11:00–13:00', desc: 'Crea tu vela navideña y tus waxmelts (cera aromática) de la mano de LUMO studio y llévatelos a casa. Máximo 20 plazas. Escríbenos para reservar tu plaza.', price: '30 € · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20y%20reservar%20plaza%20en%20el%20taller%20de%20velas%20con%20LUMO%20studio%20%28s%C3%A1b%2019%20de%20diciembre%29' },
   '2026-12-23': { tipo: 'club', name: 'Mañanas creativas de Navidad', short: 'Mañanas creativas', sub: 'Miércoles 23 de diciembre · 10:00–13:00', desc: 'Mañanas para los días sin cole, de 10:00 a 13:00: un primer taller, un rato de almuerzo (lo traen de casa) y un mini taller. Máximo 8 niños y niñas. 28 € el día (IVA incluido); si vienen los 5 días, 112 € (el quinto gratis), y 10 % de descuento para hermanos. Escríbenos por WhatsApp con los días que os vienen bien y te confirmamos precio y plaza.', price: '28 € al día · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20las%20ma%C3%B1anas%20creativas%20de%20Navidad.%20D%C3%ADas%3A%20' },
   '2026-12-24': { tipo: 'club', name: 'Mañanas creativas de Navidad', short: 'Mañanas creativas', sub: 'Jueves 24 de diciembre · 10:00–13:00', desc: 'Mañanas para los días sin cole, de 10:00 a 13:00: un primer taller, un rato de almuerzo (lo traen de casa) y un mini taller. Máximo 8 niños y niñas. 28 € el día (IVA incluido); si vienen los 5 días, 112 € (el quinto gratis), y 10 % de descuento para hermanos. Escríbenos por WhatsApp con los días que os vienen bien y te confirmamos precio y plaza.', price: '28 € al día · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20las%20ma%C3%B1anas%20creativas%20de%20Navidad.%20D%C3%ADas%3A%20' },
   '2026-12-28': { tipo: 'club', name: 'Mañanas creativas de Navidad', short: 'Mañanas creativas', sub: 'Lunes 28 de diciembre · 10:00–13:00', desc: 'Mañanas para los días sin cole, de 10:00 a 13:00: un primer taller, un rato de almuerzo (lo traen de casa) y un mini taller. Máximo 8 niños y niñas. 28 € el día (IVA incluido); si vienen los 5 días, 112 € (el quinto gratis), y 10 % de descuento para hermanos. Escríbenos por WhatsApp con los días que os vienen bien y te confirmamos precio y plaza.', price: '28 € al día · IVA incluido', url: 'https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20las%20ma%C3%B1anas%20creativas%20de%20Navidad.%20D%C3%ADas%3A%20' },
@@ -1356,15 +1366,21 @@ renderCalendar(currentMonth, currentYear);
 // ===== MODAL =====
 function openModal(event) {
   const img = document.getElementById('modalImg');
-  if (event.img) { img.src = event.img; img.alt = event.imgAlt || event.name; img.hidden = false; } else { img.hidden = true; img.removeAttribute('src'); }
+  if (event.img) { img.src = event.img; img.alt = event.imgAlt || event.name; img.hidden = false; img.classList.toggle('cartel', !!event.cartel); img.style.backgroundColor = event.fondo || ''; } else { img.hidden = true; img.removeAttribute('src'); }
   document.getElementById('modalTitle').textContent = event.name;
   document.getElementById('modalSub').textContent = event.sub;
   document.getElementById('modalDesc').textContent = event.desc;
+  const profe = document.getElementById('modalProfe'); profe.hidden = !event.profe;
+  if (event.profe) {
+    document.getElementById('modalProfeNombre').textContent = event.profe.nombre;
+    const ig = document.getElementById('modalProfeIg'); ig.textContent = '@' + event.profe.ig; ig.href = 'https://www.instagram.com/' + event.profe.ig + '/';
+  }
   const precio = document.getElementById('modalPrice'); precio.textContent = event.price || ''; precio.style.display = event.price ? '' : 'none';
   const btn = document.getElementById('modalBtn');
   if (event.url) { btn.href = event.url; btn.target = '_blank'; btn.textContent = 'Reservar plaza →'; }
   else { btn.href = 'https://wa.me/34614228307?text=' + encodeURIComponent('Hola, quiero una plaza en: ' + event.name); btn.target = '_blank'; btn.textContent = 'Quiero una plaza →'; }
   document.getElementById('modalOverlay').classList.add('open');
+  document.querySelector('#modalOverlay .modal').scrollTop = 0;
 }
 
 document.getElementById('modalClose').addEventListener('click', () => {
