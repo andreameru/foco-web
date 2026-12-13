@@ -1354,7 +1354,7 @@ function renderCalendar(month, year) {
       if (ev.tipo) btn.classList.add('ev-' + ev.tipo);
       if (ev.pasado) btn.classList.add('pasado');
       const dia = `<span class="cl-dia">${d}<small>${dias[new Date(y, m-1, d).getDay()]}</small></span>`;
-      btn.innerHTML = `${dia}<span class="cl-nom">${ev.name}<small>${ev.pasado ? 'Ya ha pasado' : 'Toca para ver los detalles'}</small></span>`;
+      btn.innerHTML = `${dia}<span class="cl-nom">${ev.name}${ev.pasado ? '' : '<small>Toca para ver los detalles</small>'}</span>`;
       btn.addEventListener('click', () => openModal(ev));
       lista.appendChild(btn);
     });
@@ -1392,7 +1392,6 @@ function openModal(event) {
   else { btn.href = 'https://wa.me/34614228307?text=' + encodeURIComponent('Hola, quiero una plaza en: ' + event.name); btn.target = '_blank'; btn.textContent = 'Quiero una plaza →'; }
   // En los talleres pasados no se puede reservar
   btn.style.display = event.pasado ? 'none' : '';
-  document.getElementById('modalSub').textContent = event.sub + (event.pasado ? ' · Ya ha pasado' : '');
   document.getElementById('modalOverlay').classList.add('open');
   document.querySelector('#modalOverlay .modal').scrollTop = 0;
 }
