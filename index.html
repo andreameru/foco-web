@@ -213,8 +213,6 @@ nav.nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; ali
 .curso-chevron { font-size:18px; color:var(--grey-mid); transition:transform .2s; display:inline-block; }
 .curso-chevron.open { transform:rotate(180deg); }
 .curso-detalle { display:none; padding:0 1.25rem 1.25rem; border-top:1.5px solid var(--grey); }
-/* Clubs "Desde enero": se puede ver la información, pero los botones de reserva siguen ocultos. Para abrir inscripciones en enero, quita la línea de .curso-reservar-opciones */
-.cursos .curso-reservar-opciones { display:none; }
 .curso-detalle.open { display:block; }
 .curso-detalle > .curso-detalle-desc:first-child { margin-top:1.1rem; }
 .curso-detalle-lista + .curso-detalle-lista { margin-top:-.2rem; padding-top:.9rem; border-top:1.5px dashed rgba(0,0,0,.25); }
@@ -716,7 +714,7 @@ a.hz-card:hover { transform:translateY(-2px); }
 <!-- CURSOS -->
 <section class="cursos" id="cursos">
   <h2 class="section-label fade-up">Clubs</h2>
-  <p class="section-subtitle fade-up">Aprende algo nuevo, a tu ritmo y en buena compañía. Clubs semanales en pequeño grupo, sin experiencia previa: solo ganas de crear y desconectar. Aquí se aprende haciendo. Los clubs empiezan a partir del 11 de enero, después de las vacaciones de Navidad, van hasta junio y se pagan mes a mes, sin compromiso de continuar. Muy pronto abriremos las inscripciones.</p>
+  <p class="section-subtitle fade-up">Aprende algo nuevo, a tu ritmo y en buena compañía. Clubs semanales en pequeño grupo, sin experiencia previa: solo ganas de crear y desconectar. Aquí se aprende haciendo. Los clubs empiezan a partir del 11 de enero, después de las vacaciones de Navidad, van hasta junio y se pagan mes a mes, sin compromiso de continuar. <b>Las inscripciones ya están abiertas.</b></p>
 
   <div class="cursos-lista fade-up">
     <div class="cursos-col">
@@ -731,7 +729,7 @@ a.hz-card:hover { transform:translateY(-2px); }
           </div>
         </div>
         <div class="curso-row-right">
-          <span class="curso-badge">Desde enero</span>
+          <span class="curso-badge">Inscripción abierta</span>
           <span class="curso-chevron" id="chev-costura">▾</span>
         </div>
       </div>
@@ -748,7 +746,8 @@ a.hz-card:hover { transform:translateY(-2px); }
         </ul>
         <p class="curso-detalle-desc"><b>Niños y niñas:</b> si aún no tenéis máquina, en la primera clase del mes podéis usar una nuestra (según disponibilidad).</p>
         <p class="curso-detalle-desc curso-bono"><b>Adultos sin horario fijo:</b> si tu trabajo no te permite venir siempre el mismo día, tenemos la opción de bonos de sesiones (según plazas disponibles) para que puedas compaginar tu afición con tu día a día. Pide información por <a class="ig" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20bonos%20del%20club%20de%20costura%20%28adultos%29" target="_blank" rel="noopener">WhatsApp</a> o por correo en <a class="ig" href="mailto:hola@espaciofoco.es?subject=Bonos%20del%20club%20de%20costura">hola@espaciofoco.es</a>.</p>
-        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Muy pronto abriremos las inscripciones.</p>
+        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Las inscripciones ya están abiertas.</p>
+        <p class="curso-detalle-desc"><a class="curso-reservar-btn" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20apuntarme%20al%20club%20de%20costura" target="_blank" rel="noopener">Apuntarme por WhatsApp →</a></p>
       </div>
     </div>
 
@@ -762,7 +761,7 @@ a.hz-card:hover { transform:translateY(-2px); }
           </div>
         </div>
         <div class="curso-row-right">
-          <span class="curso-badge">Desde enero</span>
+          <span class="curso-badge">Inscripción abierta</span>
           <span class="curso-chevron" id="chev-creativo">▾</span>
         </div>
       </div>
@@ -780,7 +779,8 @@ a.hz-card:hover { transform:translateY(-2px); }
           <li><b>Niños y niñas:</b> grupo reducido, máximo 8. Acompañados por Andrea, maestra de educación primaria y pedagogía terapéutica.</li>
         </ul>
         <p class="curso-detalle-desc curso-bono"><b>Adultos sin horario fijo:</b> si tu trabajo no te permite venir siempre el mismo día, tenemos la opción de bonos de sesiones (según plazas disponibles) para que puedas compaginar tu afición con tu día a día. Pide información por <a class="ig" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20bonos%20del%20club%20de%20creativo%20%28adultos%29" target="_blank" rel="noopener">WhatsApp</a> o por correo en <a class="ig" href="mailto:hola@espaciofoco.es?subject=Bonos%20del%20club%20de%20creativo">hola@espaciofoco.es</a>.</p>
-        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Muy pronto abriremos las inscripciones.</p>
+        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Las inscripciones ya están abiertas.</p>
+        <p class="curso-detalle-desc"><a class="curso-reservar-btn" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20apuntarme%20al%20club%20de%20creativo" target="_blank" rel="noopener">Apuntarme por WhatsApp →</a></p>
       </div>
     </div>
     </div>
@@ -795,7 +795,7 @@ a.hz-card:hover { transform:translateY(-2px); }
           </div>
         </div>
         <div class="curso-row-right">
-          <span class="curso-badge">Desde enero</span>
+          <span class="curso-badge">Inscripción abierta</span>
           <span class="curso-chevron" id="chev-ganchillo">▾</span>
         </div>
       </div>
@@ -812,7 +812,8 @@ a.hz-card:hover { transform:translateY(-2px); }
           <li><b>Niños y niñas:</b> sesiones de 1 h 30, un grupo, sin experiencia previa.</li>
         </ul>
         <p class="curso-detalle-desc curso-bono"><b>Adultos sin horario fijo:</b> si tu trabajo no te permite venir siempre el mismo día, tenemos la opción de bonos de sesiones (según plazas disponibles) para que puedas compaginar tu afición con tu día a día. Pide información por <a class="ig" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20los%20bonos%20del%20club%20de%20ganchillo%20%28adultos%29" target="_blank" rel="noopener">WhatsApp</a> o por correo en <a class="ig" href="mailto:hola@espaciofoco.es?subject=Bonos%20del%20club%20de%20ganchillo">hola@espaciofoco.es</a>.</p>
-        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Muy pronto abriremos las inscripciones.</p>
+        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Las inscripciones ya están abiertas.</p>
+        <p class="curso-detalle-desc"><a class="curso-reservar-btn" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20apuntarme%20al%20club%20de%20ganchillo" target="_blank" rel="noopener">Apuntarme por WhatsApp →</a></p>
       </div>
     </div>
 
@@ -826,7 +827,7 @@ a.hz-card:hover { transform:translateY(-2px); }
           </div>
         </div>
         <div class="curso-row-right">
-          <span class="curso-badge">Desde enero</span>
+          <span class="curso-badge">Inscripción abierta</span>
           <span class="curso-chevron" id="chev-lectura">▾</span>
         </div>
       </div>
@@ -842,7 +843,8 @@ a.hz-card:hover { transform:translateY(-2px); }
           <li><b>Adultos:</b> grupo para personas adultas.</li>
           <li><b>Juvenil:</b> grupo para jóvenes a partir de 12 años.</li>
         </ul>
-        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Muy pronto abriremos las inscripciones.</p>
+        <p class="curso-detalle-desc curso-nota"><b>Empezamos a partir del 11 de enero.</b> Las inscripciones ya están abiertas.</p>
+        <p class="curso-detalle-desc"><a class="curso-reservar-btn" href="https://wa.me/34614228307?text=Hola%2C%20quiero%20apuntarme%20al%20club%20de%20lectura" target="_blank" rel="noopener">Apuntarme por WhatsApp →</a></p>
       </div>
     </div>
     </div>
