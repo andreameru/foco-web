@@ -415,10 +415,14 @@ a.hz-card:hover { transform:translateY(-2px); }
 .cal-event-label.ev-club { background:var(--club); color:var(--club-ink); }
 .cal-cell.has-event.ev-multi { background:linear-gradient(180deg,var(--club-bg) 50%,var(--carta-bg) 50%); cursor:default; }
 .cal-event-label { cursor:pointer; }
+/* Talleres ya pasados: más transparentes */
+.cal-cell.has-event.past { background:#f8f2e6 !important; }
+.cal-cell.has-event.past > * { opacity:.4; }
 .cal-lista button.ev-carta { background:#ece3fd; }
 .cal-lista { display:none; padding:14px 16px 16px; border-top:1.5px solid var(--black); background:#fffaf0; position:relative; z-index:2; }
 .cal-lista button { display:flex; width:100%; align-items:center; gap:12px; text-align:left; background:#ffe0ef; border:1.5px solid var(--black); border-radius:12px; padding:9px 12px; margin:0 0 8px; font:inherit; cursor:pointer; color:var(--black); box-shadow:2px 3px 0 var(--black); }
 .cal-lista button:last-child { margin-bottom:0; }
+.cal-lista button.pasado { opacity:.45; box-shadow:none; }
 .cal-lista .cl-dia { font-family:Georgia,serif; font-weight:700; font-size:26px; line-height:1; min-width:34px; text-align:center; }
 .cal-lista .cl-dia small { display:block; font-family:'Space Mono',monospace; font-size:10px; letter-spacing:.08em; text-transform:uppercase; font-weight:700; }
 .cal-lista .cl-nom { font-family:'Space Mono',monospace; font-weight:700; font-size:13px; line-height:1.3; }
@@ -1273,6 +1277,8 @@ const events = {
 };
 
 const evs = k => [].concat(events[k] || []);
+// Un taller cuenta como pasado a partir del día siguiente
+const yaPasado = k => { const hoy = new Date(); hoy.setHours(0, 0, 0, 0); return new Date(k + 'T00:00:00') < hoy; };
 let currentMonth = new Date().getMonth();
 let currentYear = new Date().getFullYear();
 // Que el calendario se abra en el mes del próximo taller
@@ -1316,6 +1322,7 @@ function renderCalendar(month, year) {
       if (lista.length > 1) cell.classList.add('ev-multi');
       else if (lista[0].tipo) cell.classList.add('ev-' + lista[0].tipo);
       lista.forEach(ev => {
+        ev.pasado = yaPasado(key);
         const label = document.createElement('div');
         label.className = 'cal-event-label' + (ev.tipo ? ' ev-' + ev.tipo : '');
         label.textContent = ev.short;
@@ -1341,11 +1348,13 @@ function renderCalendar(month, year) {
   delMes.forEach(k => {
     const [y, m, d] = k.split('-').map(Number);
     evs(k).forEach((ev, idx) => {
+      ev.pasado = yaPasado(k);
       const btn = document.createElement('button');
       btn.type = 'button';
       if (ev.tipo) btn.classList.add('ev-' + ev.tipo);
+      if (ev.pasado) btn.classList.add('pasado');
       const dia = `<span class="cl-dia">${d}<small>${dias[new Date(y, m-1, d).getDay()]}</small></span>`;
-      btn.innerHTML = `${dia}<span class="cl-nom">${ev.name}<small>Toca para ver los detalles</small></span>`;
+      btn.innerHTML = `${dia}<span class="cl-nom">${ev.name}<small>${ev.pasado ? 'Ya ha pasado' : 'Toca para ver los detalles'}</small></span>`;
       btn.addEventListener('click', () => openModal(ev));
       lista.appendChild(btn);
     });
@@ -1381,6 +1390,9 @@ function openModal(event) {
   const btn = document.getElementById('modalBtn');
   if (event.url) { btn.href = event.url; btn.target = '_blank'; btn.textContent = 'Reservar plaza →'; }
   else { btn.href = 'https://wa.me/34614228307?text=' + encodeURIComponent('Hola, quiero una plaza en: ' + event.name); btn.target = '_blank'; btn.textContent = 'Quiero una plaza →'; }
+  // En los talleres pasados no se puede reservar
+  btn.style.display = event.pasado ? 'none' : '';
+  document.getElementById('modalSub').textContent = event.sub + (event.pasado ? ' · Ya ha pasado' : '');
   document.getElementById('modalOverlay').classList.add('open');
   document.querySelector('#modalOverlay .modal').scrollTop = 0;
 }
