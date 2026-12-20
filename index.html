@@ -419,7 +419,9 @@ a.hz-card:hover { transform:translateY(-2px); }
 .cal-cell.has-event.ev-multi { background:linear-gradient(180deg,var(--club-bg) 50%,var(--carta-bg) 50%); cursor:default; }
 .cal-event-label { cursor:pointer; }
 /* Talleres ya pasados: más transparentes */
-.cal-cell.has-event.past { background:#f8f2e6 !important; }
+.cal-cell.has-event.past { background:#f8f2e6 !important; cursor:default; }
+.cal-cell.has-event.past .cal-event-label { cursor:default; }
+.cal-lista button.pasado { cursor:default; }
 .cal-cell.has-event.past > * { opacity:.4; }
 .cal-lista button.ev-carta { background:#ece3fd; }
 .cal-lista { display:none; padding:14px 16px 16px; border-top:1.5px solid var(--black); background:#fffaf0; position:relative; z-index:2; }
@@ -1342,10 +1344,11 @@ function renderCalendar(month, year) {
         const label = document.createElement('div');
         label.className = 'cal-event-label' + (ev.tipo ? ' ev-' + ev.tipo : '');
         label.textContent = ev.short;
-        label.addEventListener('click', (e) => { e.stopPropagation(); openModal(ev); });
+        // Los talleres ya pasados no se pueden abrir
+        if (!ev.pasado) label.addEventListener('click', (e) => { e.stopPropagation(); openModal(ev); });
         cell.appendChild(label);
       });
-      if (lista.length === 1) cell.addEventListener('click', () => openModal(lista[0]));
+      if (lista.length === 1 && !lista[0].pasado) cell.addEventListener('click', () => openModal(lista[0]));
     }
     grid.appendChild(cell);
   }
@@ -1371,7 +1374,8 @@ function renderCalendar(month, year) {
       if (ev.pasado) btn.classList.add('pasado');
       const dia = `<span class="cl-dia">${d}<small>${dias[new Date(y, m-1, d).getDay()]}</small></span>`;
       btn.innerHTML = `${dia}<span class="cl-nom">${ev.name}${ev.pasado ? '' : '<small>Toca para ver los detalles</small>'}</span>`;
-      btn.addEventListener('click', () => openModal(ev));
+      if (ev.pasado) btn.disabled = true;
+      else btn.addEventListener('click', () => openModal(ev));
       lista.appendChild(btn);
     });
   });
