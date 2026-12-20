@@ -82,12 +82,11 @@ nav.nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; ali
 /* ESTRELLA NAVIDEÑA (portada). Se oculta sola después de Reyes; luego se puede borrar este bloque. */
 .regala-aviso { display:flex; align-items:center; gap:14px; margin-top:2rem; max-width:430px; text-decoration:none; color:var(--black); }
 .regala-aviso[hidden] { display:none; }
-.regala-aviso img { flex:none; width:94px; height:auto; animation:estWiggle 2.4s ease-in-out infinite; }
+.regala-aviso img { flex:none; width:94px; height:auto; }
 .regala-aviso-txt { position:relative; background:var(--pink); color:#fff; border:2.5px solid var(--black); border-radius:18px; padding:12px 18px; font-family:'Space Mono',monospace; font-size:.92rem; font-weight:700; line-height:1.35; box-shadow:4px 5px 0 var(--black); transform:rotate(-1.5deg); transition:transform .2s; }
 .regala-aviso-txt::before { content:''; position:absolute; left:-11px; top:50%; width:18px; height:18px; background:var(--pink); border-left:2.5px solid var(--black); border-bottom:2.5px solid var(--black); transform:translateY(-50%) rotate(45deg); }
 .regala-aviso-txt b { display:block; font-family:'Space Grotesk',sans-serif; font-size:.82rem; font-weight:600; margin-top:4px; text-decoration:underline; }
 .regala-aviso:hover .regala-aviso-txt { transform:rotate(0) translateY(-2px); }
-@media (prefers-reduced-motion:reduce){ .regala-aviso img{animation:none;} }
 @media (max-width:768px){ .regala-aviso { margin-top:1.5rem; } .regala-aviso img { width:72px; } }
 .hero-placeholder { font-family:'Space Mono',monospace; font-size:13px; color:var(--grey-mid); text-transform:uppercase; letter-spacing:2px; }
 .hero-right::before { content:none; font-size:120px; opacity:.08; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
