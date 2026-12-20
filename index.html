@@ -79,6 +79,16 @@ nav.nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; ali
   .hero-marco .est2 { bottom:-18px; left:-12px; font-size:42px; }
   .hero-marco .est3 { top:-14px; left:24px; font-size:22px; }
 }
+/* ESTRELLA NAVIDEÑA (portada). Se oculta sola después de Reyes; luego se puede borrar este bloque. */
+.regala-aviso { display:flex; align-items:center; gap:14px; margin-top:2rem; max-width:430px; text-decoration:none; color:var(--black); }
+.regala-aviso[hidden] { display:none; }
+.regala-aviso img { flex:none; width:74px; height:auto; animation:estWiggle 2.4s ease-in-out infinite; }
+.regala-aviso-txt { position:relative; background:var(--pink); color:#fff; border:2.5px solid var(--black); border-radius:18px; padding:12px 18px; font-family:'Space Mono',monospace; font-size:.92rem; font-weight:700; line-height:1.35; box-shadow:4px 5px 0 var(--black); transform:rotate(-1.5deg); transition:transform .2s; }
+.regala-aviso-txt::before { content:''; position:absolute; left:-11px; top:50%; width:18px; height:18px; background:var(--pink); border-left:2.5px solid var(--black); border-bottom:2.5px solid var(--black); transform:translateY(-50%) rotate(45deg); }
+.regala-aviso-txt b { display:block; font-family:'Space Grotesk',sans-serif; font-size:.82rem; font-weight:600; margin-top:4px; text-decoration:underline; }
+.regala-aviso:hover .regala-aviso-txt { transform:rotate(0) translateY(-2px); }
+@media (prefers-reduced-motion:reduce){ .regala-aviso img{animation:none;} }
+@media (max-width:768px){ .regala-aviso { margin-top:1.5rem; } .regala-aviso img { width:58px; } }
 .hero-placeholder { font-family:'Space Mono',monospace; font-size:13px; color:var(--grey-mid); text-transform:uppercase; letter-spacing:2px; }
 .hero-right::before { content:none; font-size:120px; opacity:.08; position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); }
 .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
@@ -229,6 +239,7 @@ nav.nav { position:fixed; top:0; left:0; right:0; z-index:200; display:flex; ali
 .curso-detalle-lista li { font-size:13px; color:#555; padding-left:16px; position:relative; }
 .curso-detalle-lista li::before { content:'✦'; position:absolute; left:0; color:var(--pink); font-size:10px; top:2px; }
 .curso-reservar-btn { display:inline-block; font-size:13px; padding:8px 20px; border-radius:50px; border:1.5px solid var(--black); background:transparent; color:var(--black); cursor:pointer; text-decoration:none; transition:all .2s; }
+.curso-reservar-btn { background:var(--pink); color:#fff; }
 .curso-reservar-btn:hover { background:var(--black); color:#fff; }
 .curso-reservar-opciones { display:flex; flex-wrap:wrap; gap:10px; }
 
@@ -703,6 +714,11 @@ a.hz-card:hover { transform:translateY(-2px); }
     <span class="hero-eyebrow">Espacio Creativo · Logroño</span>
     <h1>aquí se<br><span class="hl">crea.</span></h1>
     <p>Un lugar para venir a crear, desconectar y compartir tiempo con otras personas.</p>
+    <a class="regala-aviso" id="regalaAviso" href="#regala">
+      <img src="/images/estrella-foco.svg" alt="" width="74" height="68">
+      <span class="regala-aviso-txt">¿No sabes qué regalar por Navidad?<b>Regala FOCO →</b></span>
+    </a>
+    <script>if (Date.now() >= Date.parse('2027-01-07T00:00:00+01:00')) document.getElementById('regalaAviso').hidden = true;</script>
   </div>
   <div class="hero-right">
     <div class="hero-marco">
